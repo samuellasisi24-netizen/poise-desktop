@@ -12,7 +12,6 @@ import {
   MessageSquareTextIcon,
 } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
-import { GithubIcon } from "@/components";
 
 export const useMenuItems = () => {
   const menu: {
@@ -88,13 +87,7 @@ export const useMenuItems = () => {
     title: string;
     icon: React.ElementType;
     link: string;
-  }[] = [
-    {
-      title: "Source code (GPL-3.0)",
-      icon: GithubIcon,
-      link: "https://github.com/samuellasisi24-netizen/poise-desktop",
-    },
-  ];
+  }[] = [];
 
   return {
     menu,

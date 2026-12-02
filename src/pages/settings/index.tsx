@@ -1,4 +1,5 @@
 import {
+  About,
   Theme,
   AlwaysOnTopToggle,
   AppIconToggle,
@@ -20,6 +21,9 @@ const Settings = () => {
 
       {/* Always On Top Toggle */}
       <AlwaysOnTopToggle />
+
+      {/* About */}
+      <About />
     </PageLayout>
   );
 };
