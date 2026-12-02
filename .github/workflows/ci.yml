@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [poise-main]
+  pull_request:
+    branches: [poise-main]
+
+jobs:
+  frontend:
+    name: Typecheck & build (frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Typecheck & build
+        run: npm run build
+
+  rust:
+    name: Cargo check (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Cargo check
+        working-directory: src-tauri
+        run: cargo check --target aarch64-apple-darwin
