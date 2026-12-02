@@ -4,8 +4,10 @@ import {
   Completion,
   AudioVisualizer,
   StatusIndicator,
+  PoiseCueOverlay,
+  PoiseStatusBadge,
 } from "./components";
-import { useApp } from "@/hooks";
+import { useApp, usePoiseCoach } from "@/hooks";
 import { useApp as useAppContext } from "@/contexts";
 import { SparklesIcon } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
@@ -17,6 +19,7 @@ const App = () => {
   const { isHidden, systemAudio } = useApp();
   const { customizable } = useAppContext();
   const platform = getPlatform();
+  const poise = usePoiseCoach();
 
   const openDashboard = async () => {
     try {
@@ -41,7 +44,15 @@ const App = () => {
           isHidden ? "hidden pointer-events-none" : ""
         }`}
       >
-        <Card className="w-full flex flex-row items-center gap-2 p-2">
+        <Card className="w-full flex flex-row items-center gap-2 p-2 relative">
+          {/* Poise cue overlay — shows above the card when a cue is ready */}
+          {poise.currentCue && (
+            <PoiseCueOverlay
+              cue={poise.currentCue}
+              state={poise.state}
+              onDismiss={poise.dismissCue}
+            />
+          )}
           <SystemAudio {...systemAudio} />
           {systemAudio?.capturing ? (
             <div className="flex flex-row items-center gap-2 justify-between w-full">
@@ -68,6 +79,11 @@ const App = () => {
             }`}
           >
             <Completion isHidden={isHidden} />
+            <PoiseStatusBadge
+              state={poise.state}
+              isEnabled={poise.isEnabled}
+              onToggle={poise.isEnabled ? poise.disable : poise.enable}
+            />
             <Button
               size={"icon"}
               className="cursor-pointer"
